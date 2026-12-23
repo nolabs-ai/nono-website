@@ -81,11 +81,16 @@ chmod +x "$tmp/$BIN"
 
 # --- choose install dir ------------------------------------------------------
 install_dir="${NONO_INSTALL_DIR:-}"
+notice_dir="$install_dir"
+notice_file="$BIN-$NOTICE"
 if [ -z "$install_dir" ]; then
+  notice_file="$NOTICE"
   if [ -d /usr/local/bin ] && [ -w /usr/local/bin ]; then
     install_dir="/usr/local/bin"
+    notice_dir="/usr/local/share/doc/$BIN"
   else
     install_dir="$HOME/.local/bin"
+    notice_dir="$HOME/.local/share/doc/$BIN"
   fi
 fi
 mkdir -p "$install_dir"
@@ -93,8 +98,10 @@ mkdir -p "$install_dir"
 install_notice() {
   [ -f "$tmp/$NOTICE" ] || return 0
 
-  notice_path="$install_dir/$BIN-$NOTICE"
-  if [ ! -d "$notice_path" ] && "$@" mv -f "$tmp/$NOTICE" "$notice_path" 2>/dev/null; then
+  notice_path="$notice_dir/$notice_file"
+  if [ ! -d "$notice_path" ] &&
+    "$@" mkdir -p "$notice_dir" 2>/dev/null &&
+    "$@" mv -f "$tmp/$NOTICE" "$notice_path" 2>/dev/null; then
     info "Third-party licence notices installed to $notice_path"
   else
     info "warning: could not install third-party licence notices to $notice_path"
