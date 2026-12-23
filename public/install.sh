@@ -4,7 +4,8 @@
 #   curl -fsSL https://nono.sh/install.sh | sh
 #
 # Downloads the latest nono CLI release for your platform from GitHub,
-# verifies its SHA-256 checksum, and installs the `nono` binary.
+# verifies its SHA-256 checksum, and installs the binary and any bundled
+# third-party licence notices.
 #
 # Environment overrides:
 #   NONO_VERSION      install a specific tag (e.g. v0.64.1) instead of latest
@@ -14,6 +15,7 @@ set -eu
 
 REPO="nolabs-ai/nono"
 BIN="nono"
+NOTICE="THIRD_PARTY_LICENSES.txt"
 
 err()  { printf 'error: %s\n' "$1" >&2; exit 1; }
 info() { printf '%s\n' "$1" >&2; }
@@ -88,12 +90,24 @@ if [ -z "$install_dir" ]; then
 fi
 mkdir -p "$install_dir"
 
+install_notice() {
+  [ -f "$tmp/$NOTICE" ] || return 0
+
+  notice_path="$install_dir/$BIN-$NOTICE"
+  if [ ! -d "$notice_path" ] && "$@" mv -f "$tmp/$NOTICE" "$notice_path" 2>/dev/null; then
+    info "Third-party licence notices installed to $notice_path"
+  else
+    info "warning: could not install third-party licence notices to $notice_path"
+  fi
+}
+
 # --- install -----------------------------------------------------------------
 if mv "$tmp/$BIN" "$install_dir/$BIN" 2>/dev/null; then
-  :
+  install_notice
 elif command -v sudo >/dev/null 2>&1; then
   info "Writing to $install_dir requires elevated permissions..."
   sudo mv "$tmp/$BIN" "$install_dir/$BIN"
+  install_notice sudo
 else
   err "could not write to $install_dir (set NONO_INSTALL_DIR to a writable path)"
 fi
