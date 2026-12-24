@@ -21,6 +21,9 @@ interface FooterColumn {
   links: { label: string; href: string; external?: boolean }[];
 }
 
+const GITHUB_URL = "https://github.com/nolabs-ai/nono";
+const DISCORD_URL = "https://discord.gg/pPcjYzGvbS";
+
 const columns: FooterColumn[] = [
   {
     title: "Sandboxes",
@@ -58,14 +61,11 @@ const columns: FooterColumn[] = [
       { label: "Registry", href: "/registry" },
       { label: "Blog", href: "/blog" },
       { label: "Docs", href: DOCS_URL, external: true },
+      { label: "GitHub", href: GITHUB_URL, external: true },
+      { label: "Discord", href: DISCORD_URL, external: true },
       {
-        label: "GitHub",
-        href: "https://github.com/nolabs-ai/nono",
-        external: true,
-      },
-      {
-        label: "Discord",
-        href: "https://discord.gg/pPcjYzGvbS",
+        label: "nolabs Enterprise",
+        href: "https://nolabs.ai/enterprise",
         external: true,
       },
     ],
@@ -74,29 +74,39 @@ const columns: FooterColumn[] = [
 
 export default function Footer() {
   return (
-    <footer className="py-16 px-6 border-t border-border">
-      <div className="max-w-6xl mx-auto">
-        {/* nolabs enterprise cross-reference */}
-        <div className="mb-12 pb-8 border-b border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="text-sm text-muted leading-relaxed">
-            <span className="text-foreground font-semibold">
-              Everything in nono, operationalized for production at scale.
-            </span>{" "}
-            We&apos;re building the nolabs platform &mdash; turning runtime
-            boundaries into a system of record for security, platform, and
-            compliance teams. Here&apos;s the layer taking shape.
-          </p>
-          <a
-            href="https://nolabs.ai/enterprise"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-foreground hover:text-muted-strong transition-colors shrink-0"
-          >
-            Explore nolabs Enterprise &rarr;
-          </a>
+    <footer>
+      <div className="coastal-footer px-6 py-12 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-lg md:w-1/2">
+            <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">
+              nono is <em className="sky-emphasis">open source.</em>
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed">
+              Explore the code and contribute on{" "}
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-accent"
+              >
+                GitHub
+              </a>
+              . Ask questions and share your setup on{" "}
+              <a
+                href={DISCORD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-accent"
+              >
+                Discord
+              </a>
+              .
+            </p>
+          </div>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-16">
+      </div>
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
           {columns.map((col) => (
             <div key={col.title}>
               <h3 className="text-xs font-mono uppercase tracking-[0.15em] text-foreground mb-4">
@@ -110,14 +120,14 @@ export default function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-mono text-muted hover:text-foreground transition-colors"
+                        className="text-sm text-muted hover:text-foreground transition-colors"
                       >
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-xs font-mono text-muted hover:text-foreground transition-colors"
+                        className="text-sm text-muted hover:text-foreground transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -166,7 +176,7 @@ export default function Footer() {
               <BookOpen size={16} />
             </a>
             <a
-              href="https://github.com/nolabs-ai/nono"
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-foreground transition-colors"
@@ -176,7 +186,7 @@ export default function Footer() {
               <Github size={16} />
             </a>
             <a
-              href="https://discord.gg/pPcjYzGvbS"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-foreground transition-colors"

@@ -38,7 +38,7 @@ export default function SupportedAgents() {
           subtitle="nono sandboxes any terminal agent. Pull a signed profile from the registry and run — no wrappers, no rewrites."
         />
 
-        <div className="grid grid-cols-2 gap-px border border-border bg-border shadow-[0_24px_70px_rgba(0,0,0,0.12)] sm:grid-cols-3 md:grid-cols-5">
+        <div className="grid grid-cols-2 overflow-hidden rounded-2xl gap-px border border-border bg-border shadow-[0_24px_70px_rgba(0,0,0,0.12)] sm:grid-cols-3 md:grid-cols-5">
           {supportedAgents.map((agent) => {
             const inner = (
               <>

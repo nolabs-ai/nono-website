@@ -1,26 +1,32 @@
-"use client";
-
-import { TextScramble } from "@/components/hero/TextScramble";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { DOCS_URL } from "@/lib/site";
 
 export default function Hero() {
   return (
-    <section className="relative pt-32 pb-12 px-6">
-      <div className="max-w-4xl mx-auto w-full text-center">
-        <h1 className="sr-only">
-          Agent runtime security. Kernel-enforced boundaries for AI agents, with zero setup and zero latency.
+    <section className="coastal-hero">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <h1>
+          Agent runtime{" "}
+          <br />
+          <em className="sky-emphasis">security.</em>
         </h1>
-        <div
-          aria-hidden="true"
-          className="text-7xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-6 text-foreground font-mono leading-none"
-        >
-          <TextScramble text="nono" delay={200} scrambleDuration={1000} glitch />
-        </div>
-        <p
-          aria-hidden="true"
-          className="text-xl md:text-2xl font-semibold tracking-tight text-foreground max-w-2xl mx-auto leading-snug"
-        >
-          Agent runtime security. Kernel-enforced boundaries for AI agents, with zero setup and zero latency.
+        <p>
+          Kernel-enforced boundaries for AI agents, with zero setup and zero latency.
         </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-6 text-sm font-medium sm:text-base">
+          <a
+            href="#get-started"
+            className="inline-flex items-center gap-2 rounded-lg sm:gap-3 bg-[#ffb283] px-4 py-3 sm:px-5 text-[#10152e] transition-colors hover:bg-[#ffcca7]"
+          >
+            Get started <ArrowDown size={17} aria-hidden />
+          </a>
+          <a
+            href={DOCS_URL}
+            className="inline-flex items-center gap-2 py-3 hover:underline underline-offset-4"
+          >
+            Read the docs <ArrowUpRight size={17} aria-hidden />
+          </a>
+        </div>
       </div>
     </section>
   );

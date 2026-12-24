@@ -23,8 +23,8 @@ function CopyRow({ command }: { command: string }) {
       title="Click to copy"
       className="group/row flex w-full items-center gap-3 rounded-md border border-white/5 bg-white/[0.04] px-3.5 py-3 text-left transition-colors hover:border-white/10 hover:bg-white/[0.08]"
     >
-      <code className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] text-[#e8e8e8]">
-        <span className="mr-2 select-none text-[#e8734a]">$</span>
+      <code className="min-w-0 flex-1 [overflow-wrap:anywhere] font-mono text-xs lg:text-sm text-[#fff8ed]">
+        <span className="mr-2 select-none text-[#ffb283]">$</span>
         {command}
       </code>
       <span className="flex-shrink-0 text-white/55 transition-colors group-hover/row:text-white">
@@ -65,13 +65,13 @@ function Step({
 
 export default function GetStarted() {
   return (
-    <section id="get-started" className="px-6 pt-16 pb-20 md:pt-20">
-      <div className="mx-auto grid max-w-5xl items-stretch gap-5 md:grid-cols-2">
+    <section id="get-started" className="px-6 pt-10 pb-20 md:pt-14">
+      <div className="mx-auto grid max-w-6xl items-stretch gap-5 md:grid-cols-2">
         {/* Install */}
-        <div className="flex flex-col rounded-xl border border-white/10 bg-[#0a0a0a] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] sm:p-6">
+        <div className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-[#151d40] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] sm:p-6">
           <div className="mb-5 flex items-center gap-2.5">
-            <Download size={16} className="text-[#e8734a]" />
-            <h2 className="font-mono text-sm font-semibold uppercase tracking-wider text-white">
+            <Download size={16} className="text-[#ffb283]" />
+            <h2 className="text-xl font-medium tracking-tight text-white">
               Install
             </h2>
           </div>
@@ -93,10 +93,10 @@ export default function GetStarted() {
         </div>
 
         {/* Quickstart */}
-        <div className="flex flex-col rounded-xl border border-white/10 bg-[#0a0a0a] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] sm:p-6">
+        <div className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-[#151d40] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] sm:p-6">
           <div className="mb-5 flex items-center gap-2.5">
-            <Terminal size={16} className="text-[#e8734a]" />
-            <h2 className="font-mono text-sm font-semibold uppercase tracking-wider text-white">
+            <Terminal size={16} className="text-[#ffb283]" />
+            <h2 className="text-xl font-medium tracking-tight text-white">
               Quickstart
             </h2>
           </div>
@@ -121,7 +121,7 @@ export default function GetStarted() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Visit Sigstore"
-          className="flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-background transition-colors hover:border-border-strong"
+          className="flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-[#fff8ed] transition-colors hover:border-border-strong"
         >
           <Image
             src="/sigstore.svg"

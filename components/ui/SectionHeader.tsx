@@ -26,17 +26,17 @@ export function SectionHeader({
       )}
     >
       {badge && (
-        <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-muted mb-4">
+        <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-accent mb-4">
           {badge}
         </span>
       )}
-      <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4 font-mono uppercase">
+      <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.045em] mb-4">
         {title}
       </h2>
       {subtitle && (
         <p
           className={cn(
-            "text-muted text-sm leading-relaxed max-w-2xl",
+            "text-muted text-base leading-relaxed max-w-2xl",
             align === "center" && "mx-auto",
           )}
         >

@@ -5,10 +5,9 @@ import type { BlogPost } from "@/types/blog";
 
 interface BlogCardProps {
   post: BlogPost;
-  featured?: boolean;
 }
 
-export function BlogCard({ post, featured = false }: BlogCardProps) {
+export function BlogCard({ post }: BlogCardProps) {
   const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -18,42 +17,36 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className={`group block border border-border hover:border-border-strong transition-colors ${featured ? "md:col-span-2" : ""}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-background transition-colors hover:border-accent/60"
     >
       {post.image && (
         <div className="relative aspect-[16/9] overflow-hidden border-b border-border">
           <Image
             src={post.image}
-            alt={post.title}
+            alt=""
             fill
-            className="object-cover"
-            sizes={
-              featured
-                ? "(min-width: 768px) 66vw, 100vw"
-                : "(min-width: 768px) 33vw, 100vw"
-            }
+            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+            sizes="(min-width: 1200px) 365px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           />
         </div>
       )}
 
-      <div className="p-5">
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap gap-1.5 mb-3">
           {post.tags.slice(0, 3).map((tag) => (
             <TagBadge key={tag} tag={tag} linked={false} />
           ))}
         </div>
 
-        <h2
-          className={`font-mono font-bold tracking-tight mb-2 group-hover:text-muted-strong transition-colors ${featured ? "text-xl" : "text-sm"}`}
-        >
+        <h2 className="mb-2 text-lg font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent">
           {post.title}
         </h2>
 
-        <p className="text-xs text-muted leading-relaxed mb-4 line-clamp-2">
+        <p className="text-sm text-muted leading-relaxed mb-5 line-clamp-3">
           {post.description}
         </p>
 
-        <div className="flex items-center gap-4 text-xs text-muted font-mono">
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border pt-4 text-xs text-muted font-mono">
           <span>{formattedDate}</span>
           <span>{post.readingTime}</span>
         </div>

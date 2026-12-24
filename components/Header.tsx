@@ -17,6 +17,7 @@ import {
   Terminal,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { NonoWordmark } from "./icons/NonoWordmark";
 import { Github } from "./icons/GithubIcon";
 import { DOCS_URL } from "@/lib/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -108,13 +109,13 @@ const navItems: NavItem[] = [
 
 function DropdownMenu({ items }: { items: DropdownItem[] }) {
   return (
-    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-      <div className="border border-border bg-background p-1 min-w-[260px]">
+    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 z-50">
+      <div className="rounded-xl border border-border shadow-xl bg-background-secondary p-2 min-w-[260px]">
         {items.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="flex items-start gap-3 px-3 py-2 hover:bg-surface transition-colors"
+            className="flex items-start gap-3 rounded-lg px-3 py-2 hover:bg-surface-hover transition-colors"
           >
             <item.icon
               size={14}
@@ -147,13 +148,10 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border">
-      <nav className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-        <Link
-          href="/"
-          className="font-mono font-bold text-lg text-foreground tracking-tight"
-        >
-          nono
+    <header data-theme="dark" className="fixed top-0 left-0 right-0 z-50 bg-background/95 text-foreground backdrop-blur-md border-b border-border">
+      <nav className="max-w-7xl mx-auto h-(--nav-height) px-6 sm:px-10 flex items-center justify-between">
+        <Link href="/" aria-label="nono" className="text-white">
+          <NonoWordmark />
         </Link>
 
         {/* Desktop nav */}
@@ -162,10 +160,10 @@ export default function Header() {
             item.dropdown ? (
               <div key={item.label} className="relative group">
                 <button
-                  className={`flex items-center gap-1 px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+                  className={`flex items-center gap-1 px-3 py-2 text-[15px] font-medium transition-colors ${
                     isActive(item)
                       ? "text-foreground"
-                      : "text-muted hover:text-foreground"
+                      : "text-muted-strong hover:text-accent"
                   }`}
                 >
                   {item.label}
@@ -182,12 +180,12 @@ export default function Header() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+                className={`px-3 py-2 text-[15px] font-medium transition-colors ${
                   item.bold
                     ? "font-bold text-foreground hover:text-muted-strong"
                     : isActive(item)
                       ? "text-foreground"
-                      : "text-muted hover:text-foreground"
+                      : "text-muted-strong hover:text-accent"
                 }`}
               >
                 {item.label}
@@ -196,12 +194,12 @@ export default function Header() {
               <Link
                 key={item.label}
                 href={item.href!}
-                className={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+                className={`px-3 py-2 text-[15px] font-medium transition-colors ${
                   item.bold
                     ? "font-bold text-foreground hover:text-muted-strong"
                     : isActive(item)
                       ? "text-foreground"
-                      : "text-muted hover:text-foreground"
+                      : "text-muted-strong hover:text-accent"
                 }`}
               >
                 {item.label}
@@ -217,7 +215,7 @@ export default function Header() {
             href="https://discord.gg/pPcjYzGvbS"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-muted hover:text-foreground transition-colors"
+            className="p-2 text-muted-strong hover:text-accent transition-colors"
             aria-label="Discord"
           >
             <DiscordIcon size={16} />
@@ -226,7 +224,7 @@ export default function Header() {
             href="https://github.com/nolabs-ai/nono"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono border border-border text-foreground hover:bg-surface transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium border border-border-strong text-foreground hover:bg-surface transition-colors"
           >
             <Github size={14} />
             GitHub
@@ -240,6 +238,7 @@ export default function Header() {
             className="p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -248,7 +247,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-background border-b border-border">
+        <div className="lg:hidden max-h-[calc(100dvh-var(--nav-height)-1px)] overflow-y-auto bg-background border-b border-border">
           <div className="px-6 py-4 flex flex-col gap-1">
             {navItems.map((item) =>
               item.dropdown ? (
@@ -259,7 +258,7 @@ export default function Header() {
                         mobileExpanded === item.label ? null : item.label,
                       )
                     }
-                    className="flex items-center justify-between w-full py-2 text-xs font-mono uppercase tracking-wider text-muted hover:text-foreground transition-colors"
+                    className="flex items-center justify-between w-full py-2 text-[15px] font-medium text-muted-strong hover:text-accent transition-colors"
                   >
                     <span>{item.label}</span>
                     <ChevronDown
@@ -273,7 +272,7 @@ export default function Header() {
                         <Link
                           key={d.href}
                           href={d.href}
-                          className="py-2 text-xs font-mono text-muted hover:text-foreground transition-colors"
+                          className="py-2 text-xs font-mono text-muted-strong hover:text-accent transition-colors"
                           onClick={() => setMobileMenuOpen(false)}
                         >
                           {d.label}
@@ -288,10 +287,10 @@ export default function Header() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+                  className={`py-2 text-[15px] font-medium transition-colors ${
                     item.bold
                       ? "font-bold text-foreground"
-                      : "text-muted hover:text-foreground"
+                      : "text-muted-strong hover:text-accent"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -301,10 +300,10 @@ export default function Header() {
                 <Link
                   key={item.label}
                   href={item.href!}
-                  className={`py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+                  className={`py-2 text-[15px] font-medium transition-colors ${
                     item.bold
                       ? "font-bold text-foreground"
-                      : "text-muted hover:text-foreground"
+                      : "text-muted-strong hover:text-accent"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -317,7 +316,7 @@ export default function Header() {
                 href="https://discord.gg/pPcjYzGvbS"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted hover:text-foreground transition-colors"
+                className="text-muted-strong hover:text-accent transition-colors"
               >
                 <DiscordIcon size={18} />
               </a>
@@ -325,7 +324,7 @@ export default function Header() {
                 href="https://github.com/nolabs-ai/nono"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted hover:text-foreground transition-colors flex items-center gap-2 text-xs font-mono"
+                className="text-muted-strong hover:text-accent transition-colors flex items-center gap-2 text-xs font-mono"
               >
                 <Github size={16} />
                 <span>GitHub</span>

@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Inter } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 import WebSiteSchema from "@/components/structured-data/WebSiteSchema";
 import SoftwareApplicationSchema from "@/components/structured-data/SoftwareApplicationSchema";
 import OrganizationSchema from "@/components/structured-data/OrganizationSchema";
@@ -91,7 +84,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${GeistSans.variable} ${GeistMono.variable} ${inter.className} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
       >
         <FathomAnalytics />
         {children}

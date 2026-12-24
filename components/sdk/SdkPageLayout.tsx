@@ -27,15 +27,15 @@ export function SdkPageLayout({
       <Header />
       <main>
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6">
+        <section className="page-intro pt-32 pb-16 px-6">
           <div className="max-w-6xl mx-auto">
-            <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-muted mb-4">
+            <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-accent mb-4">
               {language} SDK
             </span>
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-mono font-bold uppercase tracking-tight mb-4 max-w-3xl">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-[-0.05em] mb-5 max-w-3xl">
               Runtime Safety for {language} AI Agents
             </h1>
-            <p className="text-sm text-muted leading-relaxed max-w-2xl mb-6">
+            <p className="text-base text-muted leading-relaxed max-w-2xl mb-6">
               Enforce kernel-level isolation, network filtering, and atomic
               rollbacks from {language} with{" "}
               <code className="px-1.5 py-0.5 bg-code-bg border border-code-border font-mono text-xs text-code-text">
@@ -44,7 +44,7 @@ export function SdkPageLayout({
               .
             </p>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <div className="inline-flex items-center px-4 py-2.5 border border-terminal-border bg-terminal-bg">
                 <code className="font-mono text-sm text-terminal-text">
                   {installCommand}
@@ -131,7 +131,7 @@ export function SdkPageLayout({
         {/* CTA */}
         <section className="px-6 py-20 border-t border-border">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-xl font-mono font-bold uppercase tracking-tight mb-4">
+            <h2 className="text-3xl font-medium tracking-tight mb-4">
               Ship safer agents today
             </h2>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">

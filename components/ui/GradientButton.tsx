@@ -28,7 +28,7 @@ export function GradientButton({
   className,
 }: GradientButtonProps) {
   const baseClasses = cn(
-    "inline-flex items-center justify-center gap-2 font-mono font-medium transition-all duration-200 relative tracking-tight",
+    "inline-flex rounded-lg items-center justify-center gap-2 font-mono font-medium transition-all duration-200 relative tracking-tight",
     sizeClasses[size],
     variant === "primary" &&
       "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:bg-[var(--btn-primary-hover)]",

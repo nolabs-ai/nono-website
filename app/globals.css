@@ -2,75 +2,60 @@
 
 :root,
 [data-theme="dark"] {
-  --background: #111110;
-  --background-secondary: #191918;
-  --surface: rgba(255, 255, 255, 0.03);
-  --surface-hover: rgba(255, 255, 255, 0.06);
-
-  --foreground: #e8e8e8;
-  --muted: #888888;
-  --muted-strong: #aaaaaa;
-
-  --accent: #e8734a;
-  --accent-hover: #f0845e;
-  --accent-blue: #e8734a;
-  --accent-teal: #e8734a;
-  --accent-glow: rgba(232, 115, 74, 0.12);
-
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.2);
-
-  --code-bg: #0a0a0a;
-  --code-text: #d4d4d4;
-  --code-border: rgba(255, 255, 255, 0.1);
-
-  --terminal-bg: #0a0a0a;
-  --terminal-text: #d4d4d4;
-  --terminal-border: rgba(255, 255, 255, 0.1);
-
-  --selection-bg: rgba(232, 115, 74, 0.3);
-  --selection-color: white;
-  --btn-primary-bg: #e8734a;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover: #f0845e;
-
-  --allow: #34d399;
-  --deny: #f87171;
+  --nav-height: 68px;
+  --background: #10152e;
+  --background-secondary: #191f40;
+  --surface: #bdcaff0a;
+  --surface-hover: #bdcaff18;
+  --foreground: #fff8ed;
+  --muted: #bbc3de;
+  --muted-strong: #dfe4f6;
+  --accent: #ffb283;
+  --accent-hover: #ffcca7;
+  --accent-blue: #a5c6ff;
+  --accent-teal: #85dcd6;
+  --accent-glow: #ffb28320;
+  --border: #30385a;
+  --border-strong: #536088;
+  --code-bg: #0b1026;
+  --code-text: #eef0ff;
+  --code-border: #323b60;
+  --terminal-bg: var(--code-bg);
+  --terminal-text: var(--code-text);
+  --terminal-border: var(--code-border);
+  --selection-bg: #ffb283;
+  --selection-color: #10152e;
+  --btn-primary-bg: #ffb283;
+  --btn-primary-text: #10152e;
+  --btn-primary-hover: #ffcca7;
+  --allow: #59dbb0;
+  --deny: #ff9090;
 }
 
 [data-theme="light"] {
-  --background: #f9f9f7;
-  --background-secondary: #fafafa;
-  --surface: rgba(0, 0, 0, 0.02);
-  --surface-hover: rgba(0, 0, 0, 0.04);
-
-  --foreground: #1a1a1a;
-  --muted: #888888;
-  --muted-strong: #555555;
-
-  --accent: #e8734a;
-  --accent-hover: #d4623b;
-  --accent-blue: #e8734a;
-  --accent-teal: #e8734a;
-  --accent-glow: rgba(232, 115, 74, 0.08);
-
-  --border: rgba(0, 0, 0, 0.1);
-  --border-strong: rgba(0, 0, 0, 0.2);
-
-  --code-bg: #f0f0ee;
-  --code-text: #1a1a1a;
-  --code-border: rgba(0, 0, 0, 0.1);
-
-  --terminal-bg: #f0f0ee;
-  --terminal-text: #1a1a1a;
-  --terminal-border: rgba(0, 0, 0, 0.15);
-
-  --selection-bg: rgba(232, 115, 74, 0.2);
-  --selection-color: #1a1a1a;
-  --btn-primary-bg: #e8734a;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover: #d4623b;
-
+  --background: #fff8ed;
+  --background-secondary: #f7efe4;
+  --surface: #29285908;
+  --surface-hover: #29285911;
+  --foreground: #10152e;
+  --muted: #505978;
+  --muted-strong: #313958;
+  --accent: #a03f1e;
+  --accent-hover: #812f12;
+  --accent-blue: #334b91;
+  --accent-teal: #126a67;
+  --accent-glow: #e8734a16;
+  --border: #ded7d3;
+  --border-strong: #aba4a6;
+  --code-bg: #f2eee9;
+  --code-text: #151b36;
+  --code-border: #d5ced0;
+  --terminal-bg: var(--code-bg);
+  --terminal-text: var(--code-text);
+  --terminal-border: var(--code-border);
+  --btn-primary-bg: #19216a;
+  --btn-primary-text: #fff8ed;
+  --btn-primary-hover: #2b3687;
   --allow: #047857;
   --deny: #b91c1c;
 }
@@ -110,19 +95,16 @@
   --color-terminal-border: var(--terminal-border);
   --color-allow: var(--allow);
   --color-deny: var(--deny);
-  /* Inter is the primary UI typeface. `font-mono` is intentionally mapped to
-     Inter too, so the many existing `font-mono` UI usages render in Inter
-     without touching every file. Real code stays monospace via the
-     `code, kbd, samp, pre` rule below (Geist Mono). */
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-inter);
+  /* Existing UI labels use font-mono. Code samples use Geist Mono below. */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-sans);
   --font-code: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   font-synthesis: none;
   letter-spacing: -0.01em;
@@ -176,20 +158,20 @@ html {
    [data-theme] switch. */
 
 .ts-stage {
-  --ts-bg: #090b0b;
-  --ts-panel: #101313;
-  --ts-panel-strong: #151919;
-  --ts-chamber: rgba(232, 115, 74, 0.025);
-  --ts-active: rgba(232, 115, 74, 0.075);
+  --ts-bg: #0b1026;
+  --ts-panel: #10152e;
+  --ts-panel-strong: #191f40;
+  --ts-chamber: rgba(255, 178, 131, 0.025);
+  --ts-active: rgba(255, 178, 131, 0.075);
   --ts-result: rgba(255, 255, 255, 0.028);
   --ts-grid: rgba(255, 255, 255, 0.055);
-  --ts-line: rgba(224, 226, 218, 0.1);
-  --ts-line-strong: rgba(224, 226, 218, 0.22);
-  --ts-text: #efeee9;
-  --ts-text-soft: #d2d3cd;
-  --ts-muted: #8b908a;
-  --ts-faint: #565c57;
-  --ts-accent: #e8734a;
+  --ts-line: rgba(187, 195, 222, 0.1);
+  --ts-line-strong: rgba(187, 195, 222, 0.22);
+  --ts-text: var(--foreground);
+  --ts-text-soft: var(--muted-strong);
+  --ts-muted: var(--muted);
+  --ts-faint: #8e9cc6;
+  --ts-accent: var(--accent);
   --ts-allow: #45b78a;
   --ts-deny: #ef6a6a;
   --ts-warn: #e2b46f;
@@ -201,7 +183,7 @@ html {
   --ts-surface-faint: rgba(255, 255, 255, 0.015);
   --ts-shadow: 0 30px 90px rgba(0, 0, 0, 0.32);
   --ts-grid-line: rgba(255, 255, 255, 0.018);
-  --ts-glow: rgba(232, 115, 74, 0.075);
+  --ts-glow: rgba(255, 178, 131, 0.075);
   --ts-glow-top: rgba(255, 255, 255, 0.018);
   --ts-glow-bottom: rgba(0, 0, 0, 0.2);
   background:
@@ -212,8 +194,8 @@ html {
 }
 
 [data-theme="light"] .ts-stage {
-  --ts-bg: #f3f2ee;
-  --ts-panel: #faf9f6;
+  --ts-bg: #faf1e7;
+  --ts-panel: #fff8ed;
   --ts-panel-strong: #ffffff;
   --ts-chamber: rgba(207, 91, 50, 0.035);
   --ts-active: rgba(207, 91, 50, 0.08);
@@ -221,11 +203,11 @@ html {
   --ts-grid: rgba(28, 29, 27, 0.14);
   --ts-line: rgba(28, 29, 27, 0.13);
   --ts-line-strong: rgba(28, 29, 27, 0.3);
-  --ts-text: #22231f;
-  --ts-text-soft: #4b4e48;
-  --ts-muted: #5f645e;
+  --ts-text: var(--foreground);
+  --ts-text-soft: var(--muted-strong);
+  --ts-muted: var(--muted);
   --ts-faint: #8f948d;
-  --ts-accent: #cf5b32;
+  --ts-accent: var(--accent);
   --ts-allow: #177a55;
   --ts-deny: #c03a3a;
   --ts-warn: #a3742f;
@@ -245,12 +227,12 @@ html {
 .ts-stage-glow {
   background:
     radial-gradient(circle at 50% 48%, var(--ts-glow), transparent 34%),
-    linear-gradient(180deg, var(--ts-glow-top), transparent 24%, transparent 76%, var(--ts-glow-bottom));
+    linear-gradient(180deg, var(--ts-glow-top), transparent 7%, transparent 76%, var(--ts-glow-bottom));
 }
 
 .ts-svg-label,
 .ts-svg-body {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 .ts-svg-label {
@@ -380,7 +362,7 @@ html {
 .ts-sandbox-scan {
   stroke: var(--ts-accent);
   stroke-width: 1;
-  filter: drop-shadow(0 0 4px rgba(232, 115, 74, 0.55));
+  filter: drop-shadow(0 0 4px rgba(255, 178, 131, 0.55));
   animation: sandbox-scan 2.4s ease-in-out infinite;
 }
 
@@ -447,4 +429,99 @@ table tr:last-child td {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* The landscape is anchored to the ground so taller copy gets more sky. */
+.sky-emphasis {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+
+.coastal-hero {
+  --accent: #ffb283;
+  background: #101940;
+  color: #fff8ed;
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--nav-height) + 1px);
+  min-height: 43.5vw;
+  padding-block: clamp(54px, 5.6vw, 120px) max(13vw, 124px);
+}
+
+.coastal-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  aspect-ratio: 1902 / 827;
+  background:
+    linear-gradient(#101940, transparent 7%),
+    radial-gradient(ellipse 50% 45% at 22% 58%, #101940b5, transparent),
+    url("/illustrations/relay.webp") center / cover;
+}
+
+.coastal-hero h1 {
+  font-size: clamp(52px, 6.2vw, 108px);
+  line-height: 0.98;
+  font-weight: 540;
+  letter-spacing: -0.06em;
+}
+
+.coastal-hero p {
+  max-width: min(43vw, 25em);
+  font-size: clamp(17px, 1.42vw, 24px);
+  line-height: 1.5;
+  margin-top: 1.4rem;
+  text-wrap: pretty;
+}
+
+.coastal-footer h2, .page-intro h1 { text-wrap: balance; }
+
+.coastal-footer {
+  background:
+    linear-gradient(90deg, #10153ace, #10153a55 58%, transparent 78%),
+    url("/illustrations/coastal-rail.webp") 78% 60% / cover;
+  color: #fff8ed;
+  --accent: #ffb283;
+}
+
+@media (max-width: 767px) {
+  .coastal-hero {
+    padding-block: 3rem 69vw;
+  }
+
+  .coastal-hero::before {
+    aspect-ratio: 1.48;
+    background-position: center, center, 94% bottom;
+    background-image:
+      linear-gradient(#101940, transparent 24%),
+      none,
+      url("/illustrations/relay.webp");
+  }
+
+  .coastal-hero h1 { font-size: clamp(40px, 11.9vw, 72px); }
+  .coastal-hero p { max-width: 26em; }
+
+  .coastal-footer {
+    padding-bottom: calc(50vw + 16px);
+    background:
+      linear-gradient(#10152e, transparent 35%) bottom / 100% 50vw no-repeat,
+      url("/illustrations/coastal-rail.webp") right bottom / auto 50vw no-repeat #10152e;
+  }
+}
+
+.page-intro {
+  background: linear-gradient(160deg, var(--background-secondary), var(--background));
+}
+
+@media (min-width: 1024px) {
+  .page-intro > div {
+    padding-right: min(28vw, 22rem);
+    background: url("/illustrations/survey-drone.webp") 97% center no-repeat;
+    background-size: min(18vw, 13rem) auto;
+    min-height: min(21vw, 15rem);
+    align-content: center;
+  }
 }

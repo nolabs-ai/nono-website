@@ -39,10 +39,10 @@ export default function ScaleBand() {
   return (
     <section className="py-20 px-6">
       <div className="max-w-4xl mx-auto text-center">
-        <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-muted mb-5">
+        <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-accent mb-5">
           At scale
         </span>
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4 max-w-3xl mx-auto leading-snug">
+        <h2 className="text-2xl md:text-4xl font-medium tracking-tight mb-4 max-w-3xl mx-auto leading-snug">
           Engineers at some of the world&rsquo;s largest tech companies run nono to protect their agents.
         </h2>
         <p className="text-muted text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
@@ -56,13 +56,13 @@ export default function ScaleBand() {
         <CompanyLogos />
       </div>
 
-      <div className="max-w-4xl mx-auto mt-10 grid sm:grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border">
+      <div className="max-w-4xl mx-auto mt-10 grid sm:grid-cols-2 md:grid-cols-4 overflow-hidden rounded-2xl gap-px bg-border border border-border">
         {pillars.map((pillar) => (
           <div
             key={pillar.title}
             className="bg-background px-5 py-6 flex flex-col gap-3"
           >
-            <pillar.icon className="w-5 h-5 text-muted" strokeWidth={1.5} />
+            <pillar.icon className="w-5 h-5 text-accent" strokeWidth={1.5} />
             <h3 className="text-sm font-semibold tracking-tight">
               {pillar.title}
             </h3>
