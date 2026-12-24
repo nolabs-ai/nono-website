@@ -24,22 +24,21 @@ export const metadata: Metadata = {
 export default function BlogIndexPage() {
   const posts = getAllPosts();
   const tags = getAllTags();
-  const [featured, ...rest] = posts;
 
   return (
     <>
       <Header />
       <main>
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6">
+        <section className="page-intro pt-32 pb-16 px-6">
           <div className="max-w-6xl mx-auto">
-            <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-muted mb-4">
+            <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-accent mb-4">
               Blog
             </span>
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-mono font-bold uppercase tracking-tight mb-4 max-w-3xl">
-              Notes from the runtime
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-[-0.05em] mb-5 max-w-3xl">
+              Notes from the <em className="sky-emphasis">runtime</em>
             </h1>
-            <p className="text-sm text-muted leading-relaxed max-w-2xl">
+            <p className="text-base text-muted leading-relaxed max-w-2xl">
               Technical writing on AI agent security, OS-level sandboxing,
               runtime safety, and the engineering behind nono.
             </p>
@@ -49,14 +48,19 @@ export default function BlogIndexPage() {
         <div className="h-px bg-border mx-6 max-w-6xl lg:mx-auto" />
 
         {/* Content */}
-        <section className="px-6 py-16">
+        <section className="px-6 py-10">
           <div className="max-w-6xl mx-auto">
             {tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-10">
-                {tags.map((tag) => (
-                  <TagBadge key={tag} tag={tag} linked={true} />
-                ))}
-              </div>
+              <details className="mb-8">
+                <summary className="w-fit cursor-pointer text-sm font-medium text-muted hover:text-accent">
+                  Browse by topic
+                </summary>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <TagBadge key={tag} tag={tag} />
+                  ))}
+                </div>
+              </details>
             )}
 
             {posts.length === 0 ? (
@@ -64,9 +68,8 @@ export default function BlogIndexPage() {
                 No posts yet.
               </p>
             ) : (
-              <div className="grid md:grid-cols-3 gap-4">
-                {featured && <BlogCard post={featured} featured />}
-                {rest.map((post) => (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                {posts.map((post) => (
                   <BlogCard key={post.slug} post={post} />
                 ))}
               </div>
@@ -77,7 +80,7 @@ export default function BlogIndexPage() {
         {/* CTA */}
         <section className="px-6 py-20 border-t border-border">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-xl font-mono font-bold uppercase tracking-tight mb-4">
+            <h2 className="text-3xl font-medium tracking-tight mb-4">
               Get started with nono
             </h2>
             <p className="text-sm text-muted mb-8">

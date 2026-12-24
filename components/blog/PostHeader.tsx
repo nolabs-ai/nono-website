@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { TagBadge } from "./TagBadge";
 import type { BlogPost } from "@/types/blog";
@@ -32,11 +33,11 @@ export function PostHeader({ post }: PostHeaderProps) {
         ))}
       </div>
 
-      <h1 className="text-2xl md:text-3xl font-mono font-bold tracking-tight mb-4 leading-tight">
+      <h1 className="text-3xl md:text-5xl font-medium tracking-[-0.045em] mb-4 leading-tight">
         {post.title}
       </h1>
 
-      <p className="text-sm text-muted leading-relaxed mb-6">
+      <p className="text-base text-muted leading-relaxed mb-6">
         {post.description}
       </p>
 
@@ -45,6 +46,16 @@ export function PostHeader({ post }: PostHeaderProps) {
         <span>{formattedDate}</span>
         <span>{post.readingTime}</span>
       </div>
+      {post.image && (
+        <Image
+          src={post.image}
+          width={1200}
+          height={675}
+          alt=""
+          sizes="(min-width: 816px) 768px, 100vw"
+          className="mt-8 w-full rounded-2xl"
+        />
+      )}
     </header>
   );
 }

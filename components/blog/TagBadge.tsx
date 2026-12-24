@@ -7,7 +7,7 @@ interface TagBadgeProps {
 
 export function TagBadge({ tag, linked = true }: TagBadgeProps) {
   const badge = (
-    <span className="inline-flex items-center px-2 py-0.5 text-xs font-mono text-muted border border-border transition-colors">
+    <span className="inline-flex items-center rounded-full bg-background-secondary px-2.5 py-0.5 text-xs font-mono text-muted border border-border transition-colors">
       {tag}
     </span>
   );

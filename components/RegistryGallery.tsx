@@ -164,16 +164,16 @@ export default async function RegistryGallery() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-16 px-6">
+      <section className="page-intro pt-32 pb-16 px-6">
         <div className="max-w-6xl mx-auto">
-          <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-muted mb-4">
+          <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-accent mb-4">
             Registry
           </span>
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-mono font-bold uppercase tracking-tight mb-4 max-w-3xl">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-[-0.05em] mb-5 max-w-3xl">
             Signed packs.{" "}
-            <span className="text-muted">Verifiable installs.</span>
+            <em className="sky-emphasis">Verifiable installs.</em>
           </h1>
-          <p className="text-sm text-muted leading-relaxed max-w-2xl">
+          <p className="text-base text-muted leading-relaxed max-w-2xl">
             A central registry for nono policies, agent hooks, skills, and any
             custom artifacts for your agents. Every pack is signed, scanned,
             and verified before it reaches your machine — software supply-chain

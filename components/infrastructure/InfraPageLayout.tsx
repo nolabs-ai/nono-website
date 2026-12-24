@@ -30,15 +30,15 @@ export function InfraPageLayout({
       <Header />
       <main>
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6">
+        <section className="page-intro pt-32 pb-16 px-6">
           <div className="max-w-6xl mx-auto">
-            <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-muted mb-4">
+            <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-accent mb-4">
               {tagline}
             </span>
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-mono font-bold uppercase tracking-tight mb-4 max-w-3xl">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-[-0.05em] mb-5 max-w-3xl">
               {title}
             </h1>
-            <p className="text-sm text-muted leading-relaxed max-w-2xl">
+            <p className="text-base text-muted leading-relaxed max-w-2xl">
               {description}
             </p>
           </div>
@@ -61,7 +61,7 @@ export function InfraPageLayout({
         {/* CTA */}
         <section className="px-6 py-20 border-t border-border">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-xl font-mono font-bold uppercase tracking-tight mb-4">
+            <h2 className="text-3xl font-medium tracking-tight mb-4">
               Get started with nono
             </h2>
             <p className="text-sm text-muted mb-8">

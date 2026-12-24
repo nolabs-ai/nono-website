@@ -13,7 +13,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
     <section className="py-20 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeader badge="Community" title="From the community" />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-border border border-border">
+        <div className="grid grid-cols-1 lg:grid-cols-3 overflow-hidden rounded-2xl gap-px bg-border border border-border">
           {testimonials.map((testimonial, index) => (
             <figure
               key={`${testimonial.name}-${index}`}

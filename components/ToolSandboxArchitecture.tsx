@@ -161,9 +161,10 @@ export default function ToolSandboxArchitecture() {
           </span>
           <h2
             id="tool-sandbox-heading"
-            className="mx-auto mb-4 max-w-3xl text-3xl font-bold leading-tight tracking-[-0.035em] text-(--ts-text) md:text-5xl"
+            className="mx-auto mb-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] text-(--ts-text) md:text-5xl"
           >
-            Every tool execution. Isolated and scoped.
+            Every tool execution.{" "}
+            <em className="sky-emphasis block">Isolated and scoped.</em>
           </h2>
           <p className="mb-3 text-[11px] font-mono uppercase tracking-[0.18em] text-(--ts-text-soft)">
             Brokered Tool Execution
@@ -213,7 +214,7 @@ export default function ToolSandboxArchitecture() {
                 aria-pressed={selected}
                 onClick={() => dispatch({ type: "SELECT", id: s.id })}
                 className={cn(
-                  "cursor-pointer border px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.14em] transition-colors",
+                  "cursor-pointer rounded-lg border px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.14em] transition-colors",
                   "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ts-accent)",
                   selected
                     ? "border-(--ts-accent) bg-(--ts-active) text-(--ts-text)"
