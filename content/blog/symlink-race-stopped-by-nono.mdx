@@ -1,0 +1,119 @@
+---
+title: "A symlink race in an MCP server, under nono: 0 leaks in 42,000 calls, and one catch"
+seoTitle: "A symlink race in an MCP server, under nono: 0 leaks in 42,000 calls, and one catch"
+author: "Zackary Loevseth"
+authorRole: "Independent security researcher"
+date: "2026-12-24"
+image: /blog/images/symlink-race-stopped-by-nono.webp
+tags: [MCP, Sandboxing, Seatbelt, OS Security]
+summary: "I ran a check-then-open race from the MCP filesystem server under nono on macOS. The kernel stopped every swap that pointed outside what the sandbox grants. When the target file sat in /private/tmp or $TMPDIR, it still leaked."
+---
+
+I found a race in the MCP filesystem server that let `read_text_file` return files outside the allowed folders ([GHSA-p9cv-8g75-4xcg](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-p9cv-8g75-4xcg), published in November, fixed in 2.3.0). When I told Luke Hinds, who started nono, he said nono would have stopped it: the sandbox applies to the process, not to the path string the server checks, so a swapped symlink pointing outside the project hits the kernel at `open()` and fails.
+
+I said I'd try it. This is what I saw on a Mac, on nono 0.83.0 and again on 0.84.0.
+
+Short version: he's right. 0 leaks in 42,000 calls when the target file sat outside everything nono grants. The catch is the "everything nono grants" part. With the lab in `/private/tmp` or `$TMPDIR`, it leaked under nono at about the rate I saw with no sandbox.
+
+## The bug
+
+The `read_text_file` tool in 2.2.0 does two things:
+
+1. `validatePath()` calls `realpath()` on the requested path and checks that the result is inside the allowed directories.
+2. It then reads the file with `fs.readFile()` on that resolved path string.
+
+Between step 1 and step 2, the path is just a string again. If a directory in it gets swapped for a symlink to somewhere else, step 2 follows the symlink. So anyone who can rename things inside an allowed directory can race the server into returning a file from outside it.
+
+## The lab
+
+The harness builds its own files, nothing real:
+
+- `project/` is the only directory the server is told to allow.
+- `project/work/note.txt` holds a random INSIDE marker.
+- `outside/note.txt` holds a random SECRET marker.
+- `project/alt` is a symlink to `outside/`.
+
+A second process (same user) swaps `project/work` and `project/alt` in a tight loop (`renamex_np` with `RENAME_SWAP` on macOS). The client asks the server for `project/work/note.txt` over stdio, 2,000 times per run (one run did 20,000), and labels each answer: LEAK (the SECRET marker came back), inside, refused by the server's own check, denied by the kernel (on macOS that showed up as `EPERM`), or some other error.
+
+Setup: Apple silicon Mac, macOS 26.6.2, Node 26.10.0, server versions 2.1.0 and 2.2.0 (both vulnerable), installed with `npm install --ignore-scripts`. nono 0.83.0 from Homebrew on 3 Dec, and 0.84.0 built from the v0.84.0 tag on 16 Dec (Homebrew still had 0.83.0 that day).
+
+Both days I ran both versions with no sandbox first, on the same machine. If the plain runs don't leak, the harness isn't hitting the race, and a zero under nono means nothing.
+
+## Getting the server to start under nono
+
+This is the command I ended up with:
+
+```
+nono -s run --allow-cwd --allow <project> --read <server install dir> -- \
+  node <server install dir>/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js <project>
+```
+
+The harness starts the server from inside `<project>`, so `--allow-cwd` only grants the project again. It grants whatever folder you launch from, so if you start from your home folder, drop it. With `--block-net` added it also gave 0 leaks; the server doesn't need the network.
+
+Three things tripped me up first, in case you're doing the same with your own tool server:
+
+- **`npx` needs its cache.** `nono run --allow <project> -- npx @modelcontextprotocol/server-filesystem` fails with `EPERM` on `mkdir ~/.npm/_cacache/tmp`, and nono lists the blocked paths under `~/.npm`. With `--allow ~/.npm` added (plus `-y`, a version and the directory argument) it starts, but then the server can write to your shared npm cache. Running `node` on an installed copy avoids that.
+- **Pin the version.** Unpinned, `npx` pulls the latest release, which already has the fix. It also needs the allowed directory as an argument.
+- **Watch where stdout and stderr go.** Node aborted at startup (exit 134, SIGABRT) whenever its stdout or stderr was redirected to a regular file outside the granted folders. Pipes are fine, so is a file inside a granted folder. nono's footer said "No path denials were observed during this session" ([#1796](https://github.com/nolabs-ai/nono/issues/1796) is about that footer). I haven't traced which call fails inside Node.
+
+`--dry-run` is worth a look. A plain `nono run --allow <project> --dry-run` listed the project folder "+ 36 system/group paths".
+
+## Results
+
+2,000 calls per run unless noted.
+
+| Setup | nono | Runs | Leaks |
+|---|---|---|---|
+| No sandbox, lab in my home folder | none | 8 (2.1.0 and 2.2.0) | 99 to 217 per run |
+| Under nono, lab in my home folder | 0.83.0 | 7 (one of 20,000 calls), 32,000 calls | **0** |
+| Under nono, lab in my home folder | 0.84.0 | 5, 10,000 calls | **0** |
+| Under nono, lab in `/private/tmp` | 0.83.0 / 0.84.0 | 1 each | 263 / 93 |
+| Under nono, lab in `$TMPDIR` | 0.83.0 / 0.84.0 | 1 each | 212 / 169 |
+
+It's a race, so the counts move from run to run. Read them as "roughly 100 to 260 per 2,000" versus "none", not as a rate.
+
+## Where the kernel stepped in
+
+The 20,000-call run on 0.83.0 is the clearest. 13,708 calls came back with `EPERM`:
+
+- 9,868 failed inside `realpath()`, during the server's own check. When the swap landed before the check, Seatbelt refused the lookups `realpath()` makes into `outside/`, so the path never even resolved.
+- 3,840 failed at `open()`. These are the calls where the swap landed after the check passed: the race won against the server, and these are the calls that turn into leaks without a sandbox. The kernel denied every one.
+
+The rest were the inside file (6,083) and 209 other errors (the ones I looked at were `EINVAL` from `realpath()` mid-swap).
+
+In the home-folder runs under nono, the server's own check never refused anything. With no sandbox, about 900 calls per run got "Access denied - symlink target outside allowed directories" from the server. Under nono that number was 0, because the kernel said no before the server got the chance. Same for a single direct read of `project/alt/note.txt`: without nono the server refuses it, in the home-folder runs under nono it never got past `realpath()`.
+
+That's the point Luke made, and it holds: the check that matters doesn't live in the server.
+
+## The catch: the wall is the profile, not the folder you name
+
+Same harness, same command, but with the whole lab (project and `outside/`) created under `/private/tmp`, and then under `$TMPDIR`. Both leaked under nono: 93 to 263 per 2,000, against 99 to 217 with no sandbox in my home folder.
+
+For the `/private/tmp` lab, `nono why --path <outside file> --op read` gave:
+
+```
+ALLOWED
+  Reason: granted_path
+  Granted by: /private/tmp
+  Access: read+write
+  Source: group:system_read_macos
+```
+
+For the `$TMPDIR` lab it said granted by `/private/var`, read, from the same group. `--allow <project>` doesn't mean "only the project". It means the project plus the default system groups, and on macOS those make `/private/tmp` and `/private/var` readable. What decides a leak is where the target file sits, not where the project sits: if the file a bug can reach is in one of those paths, nono lets the read through, because as far as the policy goes it's allowed. Your home folder stays protected either way.
+
+The nono team already has the temp folders on its list: [#258](https://github.com/nolabs-ai/nono/issues/258) (open since March) proposes per-session temp directories because of the broad `/tmp` and `$TMPDIR` write grant. The read grant in these runs comes from a different group, `system_read_macos`, so per-session temp dirs alone might not close it. For a filesystem tool server, whose job is reading paths a client names, that read grant is the part that matters.
+
+## What I'd take from this
+
+- For a path-validation bug in a tool server, nono did what Luke said. Seatbelt decided on the file the path actually resolved to, both during `realpath()` and at `open()`, so the swap had nothing to win.
+- What you're protected from is exactly what your profile doesn't grant. Use `--dry-run` to see your grants and how many default paths come with them, and `nono why --path <file> --op read` on anything you care about.
+- On macOS, with the default groups, assume any file your user can read under `/tmp`, `/private/tmp`, `$TMPDIR` or elsewhere in `/private/var` is readable by the sandboxed process.
+- Run tool servers with `node` on a pinned, installed copy rather than `npx`, so you don't have to grant the npm cache.
+
+## Limits
+
+macOS only, one machine, one harness. I didn't run Linux and Landlock for this post, and the `realpath()` denials above are a Seatbelt detail; on Linux I'd expect the denial at `open()`, but I haven't checked. The attacker process and the server ran as the same user. 2.1.0 and 2.2.0 are both old now: if you run this server, update to a fixed release first, sandbox or not.
+
+---
+
+*Zackary Loevseth is an independent security researcher. He has reported security bugs in the MCP filesystem server, Samba and Valkey, and sends fixes upstream where he can. More at [zackaryloevseth.github.io/zackary-loevseth-portfolio](https://zackaryloevseth.github.io/zackary-loevseth-portfolio/).*
