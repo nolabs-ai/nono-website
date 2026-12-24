@@ -4,7 +4,8 @@
 #   curl -fsSL https://nono.sh/install.sh | sh
 #
 # Downloads the latest nono CLI release for your platform from GitHub,
-# verifies its SHA-256 checksum, and installs the `nono` binary.
+# verifies its SHA-256 checksum, and installs the binary and any bundled
+# third-party licence notices.
 #
 # Environment overrides:
 #   NONO_VERSION      install a specific tag (e.g. v0.64.1) instead of latest
@@ -14,6 +15,7 @@ set -eu
 
 REPO="nolabs-ai/nono"
 BIN="nono"
+NOTICE="THIRD_PARTY_LICENSES.txt"
 
 err()  { printf 'error: %s\n' "$1" >&2; exit 1; }
 info() { printf '%s\n' "$1" >&2; }
@@ -79,21 +81,40 @@ chmod +x "$tmp/$BIN"
 
 # --- choose install dir ------------------------------------------------------
 install_dir="${NONO_INSTALL_DIR:-}"
+notice_dir="$install_dir"
+notice_file="$BIN-$NOTICE"
 if [ -z "$install_dir" ]; then
+  notice_file="$NOTICE"
   if [ -d /usr/local/bin ] && [ -w /usr/local/bin ]; then
     install_dir="/usr/local/bin"
+    notice_dir="/usr/local/share/doc/$BIN"
   else
     install_dir="$HOME/.local/bin"
+    notice_dir="$HOME/.local/share/doc/$BIN"
   fi
 fi
 mkdir -p "$install_dir"
 
+install_notice() {
+  [ -f "$tmp/$NOTICE" ] || return 0
+
+  notice_path="$notice_dir/$notice_file"
+  if [ ! -d "$notice_path" ] &&
+    "$@" mkdir -p "$notice_dir" 2>/dev/null &&
+    "$@" mv -f "$tmp/$NOTICE" "$notice_path" 2>/dev/null; then
+    info "Third-party licence notices installed to $notice_path"
+  else
+    info "warning: could not install third-party licence notices to $notice_path"
+  fi
+}
+
 # --- install -----------------------------------------------------------------
 if mv "$tmp/$BIN" "$install_dir/$BIN" 2>/dev/null; then
-  :
+  install_notice
 elif command -v sudo >/dev/null 2>&1; then
   info "Writing to $install_dir requires elevated permissions..."
   sudo mv "$tmp/$BIN" "$install_dir/$BIN"
+  install_notice sudo
 else
   err "could not write to $install_dir (set NONO_INSTALL_DIR to a writable path)"
 fi
